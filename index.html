@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bucket Storage - Cloud Computing</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Kiri -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Bucket Storage</h2>
+        <button id="btnCreateBucket" class="btn btn-primary btn-full">Buat bucket</button>
+      </div>
+
+      <ul id="bucketList" class="bucket-list"></ul>
+
+      <div class="sidebar-footer">
+        <span id="storageSummary">Total terpakai: 0 B di 0 bucket</span>
+      </div>
+    </aside>
+
+    <!-- Area Konten Utama -->
+    <main class="main-content">
+      <header class="topbar">
+        <div id="breadcrumb" class="breadcrumb">bucket-akademik</div>
+
+        <div class="toolbar">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Cari nama..."
+          />
+          <button id="btnNewFolder" class="btn btn-light">Folder baru</button>
+          <button id="btnUploadFile" class="btn btn-primary">Unggah file</button>
+          <button id="btnDeleteBucket" class="btn btn-danger-outline">Hapus bucket</button>
+          <input
+            type="file"
+            id="fileInput"
+            accept=".pdf,.docx,.xlsx,.jpg,.jpeg,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,image/jpeg"
+            multiple
+            hidden
+          />
+        </div>
+      </header>
+
+      <!-- Zona Drag & Drop -->
+      <section id="dropZone" class="drop-zone">
+        Seret file ke sini untuk mengunggah ke <strong id="dropTargetLabel">bucket-akademik/</strong>
+      </section>
+
+      <!-- Daftar Folder & File -->
+      <section class="content-panel">
+        <div id="itemsContainer" class="items-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
